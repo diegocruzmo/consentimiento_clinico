@@ -1,0 +1,4 @@
+import { db } from '@/lib/db';
+import { requireDoctor } from '@/lib/security';
+import { NewConsentForm } from '@/components/NewConsentForm';
+export default async function NewConsent(){await requireDoctor(['medico', 'admin_clinica']);const templates=await db.query<{id:string;title:string;procedure_type:string}>('SELECT id,title,procedure_type FROM templates ORDER BY created_at DESC');return <><div className="page-heading"><div><span className="eyebrow">NUEVA SOLICITUD</span><h1>Crear consentimiento</h1><p>Prepara un enlace privado para compartir con tu paciente.</p></div></div><div className="form-container panel padded"><div className="form-step"><span>01</span><div><h2>Configura el consentimiento</h2><p>Selecciona el texto y el tiempo que estará disponible el enlace.</p></div></div><NewConsentForm templates={templates.rows}/></div></>}

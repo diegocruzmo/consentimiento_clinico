@@ -23,7 +23,7 @@ export type Consent = {
   id: string; doctor_id: string; template_id: string | null; title: string; procedure_type: string;
   body_snapshot: string; status: ConsentStatus; expires_at: Date; created_at: Date; submitted_at: Date | null;
   patient_name: string | null; patient_document: string | null; authorizer_name: string | null;
-  authorizer_document: string | null; relationship: string | null; consent_date: string | null;
+  authorizer_document: string | null; relationship: string | null; consent_date: Date | string | null;
   pdf_path: string | null; photo_path: string | null; pdf_sha256: string | null; photo_sha256: string | null;
   signature_method: 'drawn' | 'typed' | null; submitted_ip: string | null; submitted_user_agent: string | null;
   data_policy_version: string | null; data_authorization_at: Date | null;

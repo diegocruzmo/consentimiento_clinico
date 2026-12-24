@@ -10,6 +10,15 @@ import { UUID } from '@/lib/consent-access';
 const bogota = (value: Date | string) =>
   new Date(value).toLocaleString('es-CO', { timeZone: 'America/Bogota' });
 
+const formatDateOnly = (value: Date | string | null) => {
+  if (!value) return '—';
+  if (typeof value === 'string') return value.slice(0, 10);
+  const y = value.getFullYear();
+  const m = String(value.getMonth() + 1).padStart(2, '0');
+  const d = String(value.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
 export default async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const doctor = await requireDoctor();
   const { id } = await params;
@@ -55,7 +64,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
             <div><dt>Autoriza</dt><dd>{c.authorizer_name ?? '—'}</dd></div>
             <div><dt>Cédula de quien autoriza</dt><dd>{c.authorizer_document ?? '—'}</dd></div>
             <div><dt>Parentesco</dt><dd>{c.relationship ?? '—'}</dd></div>
-            <div><dt>Fecha indicada</dt><dd>{c.consent_date ?? '—'}</dd></div>
+            <div><dt>Fecha indicada</dt><dd>{formatDateOnly(c.consent_date)}</dd></div>
             <div><dt>Enviado</dt><dd>{c.submitted_at ? bogota(c.submitted_at) : '—'}</dd></div>
             <div><dt>Firma</dt><dd>{c.signature_method === 'typed' ? 'Electrónica escrita' : c.signature_method === 'drawn' ? 'Manuscrita digitalizada' : '—'}</dd></div>
             <div><dt>Origen del envío</dt><dd>{c.submitted_ip ?? '—'}</dd></div>
